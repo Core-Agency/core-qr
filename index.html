@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core — QR | Générateur de QR codes pour la commande à table</title>
+<meta name="description" content="Générer des QR codes lisibles : lien, Wi-Fi, contact. Réserve pour un logo, planche d'autocollants numérotés à imprimer. Tout se fait dans le navigateur, rien n'est envoyé nulle part.">
+<meta name="theme-color" content="#F1EFFD">
+<link rel="stylesheet" href="css/qr.css">
+<link rel="icon" href="img/core-mark-32.png" sizes="32x32">
+<link rel="icon" href="img/core-mark-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/core-mark-512.png">
+</head>
+<body>
+
+<header class="entete">
+  <div class="entete__marque">
+    <img class="signe" src="img/core-mark-192.png" width="30" height="30" alt="" aria-hidden="true">
+    <div>
+      <h1>Core <span class="entete__tiret">—</span> QR</h1>
+      <p>
+        <a class="entete__lien" href="https://core-agency.be" target="_blank" rel="noopener">core-agency.be</a>
+        — des QR codes qui se lisent, fabriqués dans votre navigateur.
+      </p>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+<div class="atelier">
+  <div class="colonne">
+
+    <!-- ============================================== CONTENU -->
+    <section class="outil">
+      <h2 class="outil__titre">Que doit contenir le code ?</h2>
+      <p class="outil__intro">
+        Un QR code ne contient que du texte. Ce sont des conventions d'écriture
+        qui font qu'un téléphone propose d'ouvrir un lien, de rejoindre un
+        réseau ou d'enregistrer un contact.
+      </p>
+
+      <div class="onglets" role="tablist" aria-label="Type de contenu">
+        <button class="onglet" role="tab" id="ong-lien"    aria-selected="true"  aria-controls="pan-lien"    type="button">Lien</button>
+        <button class="onglet" role="tab" id="ong-wifi"    aria-selected="false" aria-controls="pan-wifi"    type="button">Wi-Fi</button>
+        <button class="onglet" role="tab" id="ong-contact" aria-selected="false" aria-controls="pan-contact" type="button">Contact</button>
+        <button class="onglet" role="tab" id="ong-texte"   aria-selected="false" aria-controls="pan-texte"   type="button">Texte</button>
+      </div>
+
+      <div class="panneau" role="tabpanel" id="pan-lien" aria-labelledby="ong-lien">
+        <label class="champ champ--large">
+          <span class="champ__nom">Adresse</span>
+          <input id="lienUrl" class="saisie" type="url" inputmode="url"
+                 value="https://core-agency.be" placeholder="https://exemple.be/commander">
+        </label>
+        <p class="note">
+          Les majuscules coûtent de la place : <code>HTTPS://EXEMPLE.BE</code> se
+          code plus court que la même adresse en minuscules, parce que le mode
+          alphanumérique de la norme ne connaît pas les minuscules. Cet outil
+          reste en mode octet, qui accepte tout — l'écart ne se voit qu'aux
+          adresses très longues.
+        </p>
+      </div>
+
+      <div class="panneau" role="tabpanel" id="pan-wifi" aria-labelledby="ong-wifi" hidden>
+        <div class="rangee">
+          <label class="champ">
+            <span class="champ__nom">Nom du réseau (SSID)</span>
+            <input id="wifiNom" class="saisie" type="text" placeholder="Core Invités">
+          </label>
+          <label class="champ">
+            <span class="champ__nom">Sécurité</span>
+            <select id="wifiType" class="saisie">
+              <option value="WPA">WPA / WPA2 / WPA3</option>
+              <option value="WEP">WEP</option>
+              <option value="nopass">Réseau ouvert</option>
+            </select>
+          </label>
+          <label class="champ">
+            <span class="champ__nom">Mot de passe</span>
+            <input id="wifiMdp" class="saisie" type="text" placeholder="brioche-perdue">
+          </label>
+          <label class="champ">
+            <span class="champ__nom">Réseau masqué</span>
+            <select id="wifiCache" class="saisie">
+              <option value="false">Non</option>
+              <option value="true">Oui</option>
+            </select>
+          </label>
+        </div>
+        <p class="verdict verdict--tiede">
+          <strong>Ce mot de passe est en clair dans le code.</strong> N'importe qui
+          photographiant l'autocollant obtient l'accès au réseau. Pour un
+          établissement, réservez ce code au réseau <em>invités</em>, séparé de
+          celui de la caisse.
+        </p>
+      </div>
+
+      <div class="panneau" role="tabpanel" id="pan-contact" aria-labelledby="ong-contact" hidden>
+        <div class="rangee">
+          <label class="champ">
+            <span class="champ__nom">Nom</span>
+            <input id="vcNom" class="saisie" type="text" placeholder="Dupont">
+          </label>
+          <label class="champ">
+            <span class="champ__nom">Prénom</span>
+            <input id="vcPrenom" class="saisie" type="text" placeholder="Marie">
+          </label>
+          <label class="champ">
+            <span class="champ__nom">Établissement</span>
+            <input id="vcSociete" class="saisie" type="text" placeholder="Crêperie Vanilla">
+          </label>
+          <label class="champ">
+            <span class="champ__nom">Téléphone</span>
+            <input id="vcTel" class="saisie" type="tel" placeholder="+32 71 00 00 00">
+          </label>
+          <label class="champ">
+            <span class="champ__nom">Courriel</span>
+            <input id="vcMail" class="saisie" type="email" placeholder="contact@exemple.be">
+          </label>
+          <label class="champ">
+            <span class="champ__nom">Site</span>
+            <input id="vcSite" class="saisie" type="url" placeholder="https://exemple.be">
+          </label>
+        </div>
+      </div>
+
+      <div class="panneau" role="tabpanel" id="pan-texte" aria-labelledby="ong-texte" hidden>
+        <label class="champ champ--large">
+          <span class="champ__nom">Texte libre</span>
+          <textarea id="texteLibre" class="saisie" rows="4" placeholder="Ce que vous voulez."></textarea>
+        </label>
+      </div>
+    </section>
+
+    <!-- ============================================== NIVEAU -->
+    <section class="outil">
+      <h2 class="outil__titre">Résistance aux dégâts</h2>
+      <p class="outil__intro">
+        Le code embarque de quoi se reconstituer quand une partie est illisible.
+        Plus la correction est forte, plus le symbole grossit à contenu égal.
+      </p>
+
+      <div class="niveaux" role="radiogroup" aria-label="Niveau de correction d'erreur">
+        <label class="niveau">
+          <input type="radio" name="niveau" value="L">
+          <span class="niveau__corps">
+            <span class="niveau__lettre">L</span><span class="niveau__taux">7 %</span>
+            <span class="niveau__quoi">Écran, PDF. À l'abri.</span>
+          </span>
+        </label>
+        <label class="niveau">
+          <input type="radio" name="niveau" value="M" checked>
+          <span class="niveau__corps">
+            <span class="niveau__lettre">M</span><span class="niveau__taux">15 %</span>
+            <span class="niveau__quoi">Affiche, carte, flyer.</span>
+          </span>
+        </label>
+        <label class="niveau">
+          <input type="radio" name="niveau" value="Q">
+          <span class="niveau__corps">
+            <span class="niveau__lettre">Q</span><span class="niveau__taux">25 %</span>
+            <span class="niveau__quoi">Autocollant de table.</span>
+          </span>
+        </label>
+        <label class="niveau">
+          <input type="radio" name="niveau" value="H">
+          <span class="niveau__corps">
+            <span class="niveau__lettre">H</span><span class="niveau__taux">30 %</span>
+            <span class="niveau__quoi">Logo au centre, extérieur.</span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <!-- ============================================== APPARENCE -->
+    <section class="outil">
+      <h2 class="outil__titre">Apparence</h2>
+      <p class="outil__intro">
+        Un lecteur cherche du sombre sur du clair. Un code aux couleurs de la
+        marque reste lisible tant que l'écart entre les deux est franc — cet
+        outil refuse de vous laisser passer sous le seuil sans vous le dire.
+      </p>
+
+      <div class="rangee">
+        <div class="champ">
+          <span class="champ__nom">Modules</span>
+          <div class="couleur">
+            <input id="couleurSombre" type="color" value="#0E0E12" aria-label="Couleur des modules">
+            <input id="sombreHex" class="saisie" type="text" value="#0E0E12" aria-label="Couleur des modules en hexadécimal">
+          </div>
+        </div>
+        <div class="champ">
+          <span class="champ__nom">Fond</span>
+          <div class="couleur">
+            <input id="couleurClaire" type="color" value="#FFFFFF" aria-label="Couleur du fond">
+            <input id="claireHex" class="saisie" type="text" value="#FFFFFF" aria-label="Couleur du fond en hexadécimal">
+          </div>
+        </div>
+        <label class="champ">
+          <span class="champ__nom">Fond transparent</span>
+          <select id="fondTransparent" class="saisie">
+            <option value="non">Non</option>
+            <option value="oui">Oui (SVG seulement)</option>
+          </select>
+        </label>
+        <label class="champ">
+          <span class="champ__nom">Marge blanche</span>
+          <div class="champ__groupe">
+            <input id="marge" class="saisie" type="number" min="0" max="10" step="1" value="4">
+            <span class="unite">modules</span>
+          </div>
+        </label>
+      </div>
+
+      <p class="verdict verdict--neutre" id="verdictContraste">—</p>
+
+      <hr class="filet">
+
+      <div class="rangee">
+        <label class="champ">
+          <span class="champ__nom">Réserve au centre</span>
+          <select id="reserveType" class="saisie">
+            <option value="aucune">Aucune</option>
+            <option value="pastille">Pastille vide</option>
+            <option value="image">Image importée</option>
+          </select>
+        </label>
+        <label class="champ">
+          <span class="champ__nom">Part du côté</span>
+          <div class="champ__groupe">
+            <input id="reservePart" class="saisie" type="number" min="8" max="40" step="1" value="20">
+            <span class="unite">%</span>
+          </div>
+        </label>
+        <label class="champ champ--large" id="champImage" hidden>
+          <span class="champ__nom">Image (reste sur votre machine)</span>
+          <input id="reserveFichier" class="saisie" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp">
+        </label>
+      </div>
+
+      <p class="verdict verdict--neutre" id="verdictReserve" hidden>—</p>
+    </section>
+
+  </div><!-- /.colonne -->
+
+  <!-- ============================================== APERÇU -->
+  <aside class="apercu" aria-label="Aperçu du code">
+    <div class="apercu__cadre">
+      <div class="apercu__scene" id="scene"></div>
+
+      <dl class="apercu__faits">
+        <dt>Version</dt><dd id="faitVersion">—</dd>
+        <dt>Correction</dt><dd id="faitNiveau">—</dd>
+        <dt>Modules</dt><dd id="faitTaille">—</dd>
+        <dt>Occupation</dt><dd id="faitOctets">—</dd>
+      </dl>
+      <div class="jauge"><span class="jauge__part" id="jauge" style="width:0"></span></div>
+
+      <p class="verdict verdict--faux" id="verdictContenu" hidden>—</p>
+
+      <div class="apercu__actions">
+        <button class="bouton bouton--plein bouton--large" id="telSvg" type="button">Télécharger le SVG</button>
+        <button class="bouton bouton--discret" id="telPng4" type="button">PNG ×4</button>
+        <button class="bouton bouton--discret" id="telPng12" type="button">PNG ×12</button>
+      </div>
+      <p class="note">
+        Le SVG se redimensionne sans perte : c'est le format à donner à un
+        imprimeur. Le PNG ×12 convient à un autocollant de 5 cm.
+      </p>
+    </div>
+  </aside>
+</div><!-- /.atelier -->
+
+<!-- ============================================== PLANCHE -->
+<section class="outil planche">
+  <h2 class="outil__titre">Planche d'autocollants numérotés</h2>
+  <p class="outil__intro">
+    Le cas d'une salle : la même adresse, mais un numéro de table par code, pour
+    que la commande arrive au bon endroit. On produit ici la planche entière,
+    prête à imprimer sur une feuille A4.
+  </p>
+
+  <div class="planche__reglages">
+    <div class="rangee">
+      <label class="champ champ--large">
+        <span class="champ__nom">Adresse de base</span>
+        <input id="plancheUrl" class="saisie" type="url" value="https://exemple.be/commander" placeholder="https://exemple.be/commander">
+      </label>
+      <label class="champ">
+        <span class="champ__nom">Paramètre</span>
+        <input id="plancheParam" class="saisie" type="text" value="table">
+      </label>
+      <label class="champ">
+        <span class="champ__nom">De</span>
+        <input id="plancheDe" class="saisie" type="number" min="1" max="200" step="1" value="1">
+      </label>
+      <label class="champ">
+        <span class="champ__nom">À</span>
+        <input id="plancheA" class="saisie" type="number" min="1" max="200" step="1" value="12">
+      </label>
+      <label class="champ">
+        <span class="champ__nom">Intitulé</span>
+        <input id="plancheMot" class="saisie" type="text" value="Table">
+      </label>
+    </div>
+    <div class="planche__actions rangee">
+      <div class="champ">
+        <button class="bouton bouton--plein" id="plancheFaire" type="button">Composer la planche</button>
+      </div>
+      <div class="champ">
+        <button class="bouton bouton--discret" id="plancheImprimer" type="button" disabled>Imprimer</button>
+      </div>
+    </div>
+    <p class="verdict verdict--neutre" id="verdictPlanche" hidden>—</p>
+  </div>
+
+  <div class="planche__sortie">
+    <div class="planche__grille" id="plancheGrille"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied">
+  <p>
+    Tout est fabriqué dans votre navigateur. Ni l'adresse de votre commerce, ni
+    le mot de passe de votre Wi-Fi, ni l'image de votre logo ne quittent cette
+    machine — ouvrez l'onglet « Réseau » de vos outils de développement, il
+    restera vide.
+  </p>
+  <p class="pied__avertissement">
+    Un code affiché en salle se vérifie avant d'être collé : imprimez-en un,
+    scannez-le avec deux téléphones différents, à la lumière de la salle. Un
+    symbole trop petit, imprimé sur du papier brillant ou posé sous un vernis,
+    peut refuser de se lire alors qu'il est parfaitement valide à l'écran.
+  </p>
+  <p class="pied__signature">
+    <a href="https://github.com/Core-Agency/core-qr">Code source</a> ·
+    construit par <a href="https://core-agency.be">Core</a>
+  </p>
+</footer>
+
+<script src="js/qr-code.js"></script>
+<script src="js/atelier.js"></script>
+</body>
+</html>
